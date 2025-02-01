@@ -1,4 +1,5 @@
 **Contribution Guidelines for the Student-Club-Management-System**
+
 We are excited about your interest in contributing to our web application project! To ensure smooth collaboration and maintain the project's quality, we have outlined the following guidelines for all contributors.
 
 ### 1. Repository Structure and Workflow
@@ -6,7 +7,7 @@ Branches:
 
 master: This is the main branch and the source of truth. Only stable and thoroughly reviewed code should be merged here.
 
-dev: The primary development branch where all features and bug fixes are integrated before merging into master. Always pull the latest devbefore creating a new branch.
+dev: The primary development branch where all features and bug fixes are integrated before merging into master. Always pull the latest dev before creating a new branch.
 
 Feature Branches : Create feature-specific branches using the naming convention: feature/feature-name , bugfix/issue-description or docs/doc-name.
 
