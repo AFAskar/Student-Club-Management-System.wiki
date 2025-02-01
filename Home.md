@@ -64,36 +64,7 @@ Git & GitHub | Version control & team collaboration
 There are no direct POST requests since user authentication is handled by external providers (Google & GitHub) through Passport.js.
 
 
-**# GET & POST Requests in clubRoutes.js**
 
-Method | Route | Access | Description
--- | -- | -- | --
-GET | /create | Admin only | Displays the form to create a new club.
-POST | /create | Admin only | Processes club creation.
-GET | /:clubId/dashboard | Club Admin | Loads the club's dashboard.
-GET | /:clubId/edit | Club Admin | Displays the edit form for the club.
-POST | /:clubId/edit | Club Admin | Updates club details.
-GET | /:clubId/assign-admin | Club Admin | Shows the form to assign a new club admin.
-POST | /:clubId/assign-admin | Club Admin | Assigns a new admin to the club.
-
-
-**# Public Routes (Accessible Without Login) These routes do not require authentication, allowing any user to view club information.**
-
-Method | Route | Access | Description
--- | -- | -- | --
-GET | / | Public | Retrieves a list of all clubs.
-GET | /:clubId | Public | Fetches details of a specific club.
-
-
-**# Key Takeaways**
-
-* Protected routes require authentication (isAuthenticated) and role validation (isAdmin or isClubAdmin).
-* Admins can create clubs and assign admins, while club admins can edit and manage their clubs.
-* Public routes allow users to view club details without logging in.
-* Follows MVC structure by using clubController to handle business logic.
-
-
-**# The profile.js file handles profile management, including updating user details, viewing profiles, and deleting accounts. These routes are protected, meaning users must be logged in (isAuthenticated) to access them.**
 
 
 **# POST Requests in profile.js Protected Routes (Require Authentication) These routes ensure that only logged-in users can access or modify their profile information.**
