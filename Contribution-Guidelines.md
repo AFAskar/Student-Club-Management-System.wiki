@@ -1,7 +1,7 @@
-Contribution Guidelines for the Open Source Application
+**Contribution Guidelines for the Student-Club-Management-System**
 We are excited about your interest in contributing to our web application project! To ensure smooth collaboration and maintain the project's quality, we have outlined the following guidelines for all contributors.
 
-1. Repository Structure and Workflow
+### 1. Repository Structure and Workflow
 Branches:
 
 master: This is the main branch and the source of truth. Only stable and thoroughly reviewed code should be merged here.
@@ -29,7 +29,7 @@ Resolve all conflicts before requesting a review.
 
 Ensure your code passes linting and all tests.
 
-2. Coding Standards
+### 2. Coding Standards
 Frontend (HTML/CSS/JavaScript):
 
 Use semantic HTML5 tags for clarity and accessibility. Avoid deprecated tags.
@@ -56,7 +56,7 @@ Ensure user authentication is implemented on every page requiring access control
 
 Keep routes modular and well-documented.
 
-3. Documentation
+### 3. Documentation
 Every contribution must include documentation updates if relevant:
 
 Update the README.md for significant changes to the app’s functionality or setup.
@@ -71,14 +71,14 @@ Document your features in the repository wiki, following the structure in the pr
 
 Include flowcharts, screenshots, or examples where applicable.
 
-4. Testing and Quality Assurance
+### 4. Testing and Quality Assurance
 Write unit tests for all new features and bug fixes using an appropriate testing library (e.g., Jest).
 
 Ensure all tests pass before submitting a pull request.
 
 Use a linter (e.g., ESLint) to enforce coding style. The project adheres to a standard JavaScript style guide (e.g., Airbnb).
 
-5. Team Collaboration
+### 5. Team Collaboration
 Respect team members’ time and contributions. Keep communication clear and professional.
 
 Ensure equal contribution across the team by tracking tasks using GitHub Issues or Projects.
