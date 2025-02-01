@@ -37,33 +37,6 @@ Git & GitHub | Version control & team collaboration
 
 
 
-**# GET Requests (Fetching Data & Redirects)** (auth.js)
-
-* Authentication Requests (/auth/google & /auth/github)
-* These routes initiate the login process by redirecting users to Google or GitHub for authentication.
-* They specify the scope of permissions (e.g., profile, email).
-
-* Callback Routes (/google/callback & /github/callback)
-* Once the user logs in successfully, they are redirected back to the app.
-* Passport.js processes their profile, checks if they exist in the database, and either:
-* Logs them in if they already exist.
-
-* Creates a new user account if it's their first time logging in.
-* If login fails, the user is sent to a failure page (/login-failure).
-
-* Login Page (/login)
-* Serves the HTML login page where users can choose their authentication method (Google/GitHub).
-
-* Logout Route (/logout)
-* Ends the session by destroying the user's session data and redirecting them to the homepage.
-
-* Session Handling (passport.serializeUser & passport.deserializeUser)
-* Saves the user's ID in the session after login.
-* Retrieves the user's data from the database whenever needed.
-
-There are no direct POST requests since user authentication is handled by external providers (Google & GitHub) through Passport.js.
-
-
 
 
 
