@@ -77,7 +77,7 @@ Write unit tests for all new features and bug fixes using an appropriate testing
 
 Ensure all tests pass before submitting a pull request.
 
-Use a linter (e.g., ESLint) to enforce coding style. The project adheres to a standard JavaScript style guide (e.g., Airbnb).
+Use a linter (e.g., ESLint) to enforce coding style. The project adheres to a standard JavaScript style guide (e.g., Prettier).
 
 ### 5. Team Collaboration
 Respect team members’ time and contributions. Keep communication clear and professional.
