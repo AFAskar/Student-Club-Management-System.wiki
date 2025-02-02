@@ -23,19 +23,16 @@ MongoDB
 Git
 
 
-**# Technology | Purpose**
-
-
--- | --
-Node.js | Backend development
-Express.js | Web framework for Node.js
-MongoDB | Database for storing users, clubs, and events
-Mongoose | ODM for MongoDB
-EJS | Templating engine for rendering dynamic pages
-Bootstrap | Frontend styling
-Passport.js | User authentication via Google & GitHub
-Git & GitHub | Version control & team collaboration
-
+| **Technology** | **Purpose** |
+|----------------|-------------|
+| Node.js        | Backend development |
+| Express.js     | Web framework for Node.js |
+| MongoDB        | Database for storing users, clubs, and events |
+| Mongoose       | ODM for MongoDB |
+| EJS            | Templating engine for rendering dynamic pages |
+| Bootstrap      | Frontend styling |
+| Passport.js    | User authentication via Google & GitHub |
+| Git & GitHub   | Version control & team collaboration |
 
 
 
