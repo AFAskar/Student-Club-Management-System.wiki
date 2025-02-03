@@ -4,7 +4,7 @@
 
 ### Install Nodejs with npm
 
-Windows:
+**Windows:**
 
 ```sh
 # Download and install fnm:
@@ -20,7 +20,7 @@ node -v # Should print "v22.13.1".
 npm -v # Should print "10.9.2".
 ```
 
-Linux:
+**Linux:**
 
 ```sh
 # Download and install fnm:
@@ -46,18 +46,18 @@ You can use Their [Cloud M0](https://www.mongodb.com/) offering for free or you 
 
 ## Running the Code
 
-Get the code from github
+**Get the code from github**
 
 ```sh
 git clone https://github.com/abo3skr2019/Student-Club-Management-System
 ```
 
-cd to directory
+**cd to directory**
 
 ```sh
 cd Student-Club-Management-System
 ```
-Fill out Environment Variables
+**Fill out Environment Variables**
 
 ```env
 PORT=
@@ -74,13 +74,13 @@ GITHUB_CALLBACK_URI="http://localhost:5000/github/callback"
 MONGODB_URI=""
 
 ```
-Install NPM packages
+**Install NPM packages**
 
 ```sh
 npm i
 ```
 
-Run the code for development
+**Run the code for development**
 
 ```sh
 npm run dev
