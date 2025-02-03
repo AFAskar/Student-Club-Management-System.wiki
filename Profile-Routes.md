@@ -1,4 +1,4 @@
-# GET & POST Requests in profile.js
+# Routes Overview
 ## Protected Routes
 Method | Route | Description
 -- | -- | --

@@ -1,4 +1,4 @@
-# GET & POST Requests in clubRoutes.js
+# Routes Overview
 ## Authed Routes
 Method | Route | Access | Description
 -- | -- | -- | --
