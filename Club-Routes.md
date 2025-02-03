@@ -1,5 +1,5 @@
-**# GET & POST Requests in clubRoutes.js**
-
+# GET & POST Requests in clubRoutes.js
+## Authed Routes
 Method | Route | Access | Description
 -- | -- | -- | --
 GET | /create | Admin only | Displays the form to create a new club.
@@ -11,7 +11,7 @@ GET | /:clubId/assign-admin | Club Admin | Shows the form to assign a new club a
 POST | /:clubId/assign-admin | Club Admin | Assigns a new admin to the club.
 
 
-**# Public Routes (Accessible Without Login) These routes do not require authentication, allowing any user to view club information.**
+## Public Routes 
 
 Method | Route | Access | Description
 -- | -- | -- | --
@@ -19,10 +19,10 @@ GET | / | Public | Retrieves a list of all clubs.
 GET | /:clubId | Public | Fetches details of a specific club.
 
 
-**# Key Takeaways**
+# Key Takeaways
 
-* Protected routes require authentication (isAuthenticated) and role validation (isAdmin or isClubAdmin).
-* Admins can create clubs and assign admins, while club admins can edit and manage their clubs.
-* Public routes allow users to view club details without logging in.
-* Follows MVC structure by using clubController to handle business logic.
+- Protected routes require authentication (isAuthenticated) and role validation (isAdmin or isClubAdmin).
+- Admins can create clubs and assign admins, while club admins can edit and manage their clubs.
+- Public routes allow users to view club details without logging in.
+- Follows MVC structure by using clubController to handle business logic.
  
