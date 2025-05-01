@@ -102,7 +102,6 @@ GET /clubs
 
 ```json
 {
-    "status": "success",
     "data": {
         "clubs": [
             {
@@ -146,7 +145,6 @@ GET /clubs/:clubId
 
 ```json
 {
-    "status": "success",
     "data": {
         "id": 1,
         "name": "Programming Club",
@@ -204,7 +202,6 @@ POST /clubs/create
 
 ```json
 {
-    "status": "success",
     "data": {
         "id": 1,
         "name": "Programming Club",
@@ -249,7 +246,6 @@ PUT /clubs/:clubId
 
 ```json
 {
-    "status": "success",
     "data": {
         "id": 1,
         "name": "Updated Club Name",
@@ -276,7 +272,6 @@ DELETE /clubs/:clubId
 
 ```json
 {
-    "status": "success",
     "data": {
         "id": 1,
         "name": "Programming Club",
@@ -316,7 +311,6 @@ GET /clubs/:clubId/memberships
 
 ```json
 {
-    "status": "success",
     "data": {
         "memberships": [
             {
@@ -364,7 +358,6 @@ GET /clubs/:clubId/memberships/:membershipId
 
 ```json
 {
-    "status": "success",
     "data": {
         "id": 1,
         "userId": 1,
@@ -396,7 +389,6 @@ POST /clubs/:clubId/join
 
 ```json
 {
-    "status": "success",
     "data": {
         "id": 1,
         "userId": 1,
@@ -439,7 +431,6 @@ PUT /clubs/:clubId/memberships/:membershipId
 
 ```json
 {
-    "status": "success",
     "data": {
         "id": 1,
         "userId": 1,
@@ -466,7 +457,6 @@ DELETE /clubs/:clubId/memberships/me
 
 ```json
 {
-    "status": "success",
     "data": {
         "id": 1,
         "userId": 1,
@@ -493,7 +483,6 @@ DELETE /clubs/:clubId/memberships/:membershipId
 
 ```json
 {
-    "status": "success",
     "data": {
         "id": 1,
         "userId": 1,
@@ -520,7 +509,6 @@ POST /clubs/:clubId/archive-inactive-memberships
 
 ```json
 {
-    "status": "success",
     "data": {
         "archivedCount": 15,
         "archivedMemberships": [
@@ -926,7 +914,6 @@ The API uses standard HTTP status codes to indicate the success or failure of re
 - `403 Forbidden`: Insufficient permissions
 - `404 Not Found`: Resource not found
 - `409 Conflict`: Resource conflict (e.g., already exists)
-- `422 Unprocessable Entity`: Validation error
 - `500 Internal Server Error`: Server error
 
 ### Error Response Format
@@ -935,7 +922,6 @@ All error responses follow this format:
 
 ```json
 {
-    "status": "error",
     "error": {
         "code": "ERROR_CODE",
         "message": "Human readable error message",
@@ -955,100 +941,6 @@ All error responses follow this format:
 - `CONFLICT`: Resource conflict (e.g., already exists)
 - `VALIDATION_ERROR`: Input validation failed
 - `INTERNAL_ERROR`: Internal server error
-
-### Example Error Responses
-
-#### 400 Bad Request
-
-```json
-{
-    "status": "error",
-    "error": {
-        "code": "INVALID_REQUEST",
-        "message": "Invalid request parameters",
-        "details": {
-            "field": "email",
-            "reason": "Invalid email format"
-        }
-    }
-}
-```
-
-#### 401 Unauthorized
-
-```json
-{
-    "status": "error",
-    "error": {
-        "code": "UNAUTHORIZED",
-        "message": "Authentication required"
-    }
-}
-```
-
-#### 403 Forbidden
-
-```json
-{
-    "status": "error",
-    "error": {
-        "code": "FORBIDDEN",
-        "message": "You don't have permission to perform this action"
-    }
-}
-```
-
-#### 404 Not Found
-
-```json
-{
-    "status": "error",
-    "error": {
-        "code": "NOT_FOUND",
-        "message": "Club not found"
-    }
-}
-```
-
-#### 409 Conflict
-
-```json
-{
-    "status": "error",
-    "error": {
-        "code": "CONFLICT",
-        "message": "User is already a member of this club"
-    }
-}
-```
-
-#### 422 Unprocessable Entity
-
-```json
-{
-    "status": "error",
-    "error": {
-        "code": "VALIDATION_ERROR",
-        "message": "Validation failed",
-        "details": {
-            "name": "Name must be between 3 and 100 characters",
-            "email": "Invalid email format"
-        }
-    }
-}
-```
-
-#### 500 Internal Server Error
-
-```json
-{
-    "status": "error",
-    "error": {
-        "code": "INTERNAL_ERROR",
-        "message": "An unexpected error occurred"
-    }
-}
-```
 
 ## System Cleanup
 
