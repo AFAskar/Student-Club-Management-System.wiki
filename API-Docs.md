@@ -425,7 +425,7 @@ PUT /clubs/:clubId/memberships/:membershipId
 {
     "role": "hr",
     "status": "active",
-    "tag": "2024-1"
+    "tag": "مدير المهمات الصعبة"
 }
 ```
 
