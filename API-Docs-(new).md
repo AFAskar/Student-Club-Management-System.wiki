@@ -5,6 +5,7 @@
 - [Authentication](#authentication)
 - [Clubs](#clubs)
 - [Events](#events)
+- [Tasks](#tasks)
 - [Profile](#profile)
 - [Query Parameters](#query-parameters)
 - [Error Codes](#error-codes)
@@ -375,10 +376,54 @@ GET /clubs/:clubId/memberships/:membershipId
 }
 ```
 
+#### Create Membership
+
+```http
+POST /clubs/:clubId/memberships
+```
+
+**Path Parameters:**
+
+- `clubId`: Club ID
+
+**Request Body:**
+
+```json
+{
+    "userId": 1,
+    "role": "member",
+    "tag": "مدير المصممين"
+}
+```
+
+**Validation Rules:**
+
+- `userId`: Positive integer
+- `role`: Enum ["clubAdmin", "hr", "member"]
+- `tag`: String, max length 50 (optional)
+
+**Response:**
+
+```json
+{
+    "data": {
+        "id": 1,
+        "userId": 1,
+        "clubId": 1,
+        "role": "member",
+        "status": "active",
+        "tag": "2024-1",
+        "joinedAt": "2024-01-01T00:00:00Z"
+    }
+}
+```
+
+**Note:** This endpoint requires club admin privileges.
+
 #### Join Club
 
 ```http
-POST /clubs/:clubId/join
+POST /clubs/:clubId/memberships/me
 ```
 
 **Path Parameters:**
@@ -787,6 +832,232 @@ DELETE /events/:eventId/registrations/me
     }
 }
 ```
+
+## Tasks
+
+### Task Management
+
+#### Get All Tasks
+
+```http
+GET /tasks
+```
+
+**Query Parameters:**
+
+- `page` (optional): Page number (default: 1)
+- `limit` (optional): Items per page (default: 10, max: 50)
+- `sort` (optional): Sort fields (e.g., `-createdAt,title`)
+- `fields` (optional): Fields to include
+- `include` (optional): Relations to include
+- `search` (optional): Search term
+- `status[eq]` (optional): Filter by status
+- `category[eq]` (optional): Filter by category
+- `clubMembershipId[eq]` (optional): Filter by club membership ID
+
+**Response:**
+
+```json
+{
+    "data": {
+        "tasks": [
+            {
+                "id": 1,
+                "title": "Website Development",
+                "description": "Develop club website",
+                "volunteeredSeconds": 7200,
+                "category": "club_programs_projects",
+                "status": "pending",
+                "attachment": "https://example.com/attachment.pdf",
+                "reviewComment": null,
+                "clubMembership": {
+                    "id": 1,
+                    "user": {
+                        "id": 1,
+                        "displayName": "Jane Smith"
+                    }
+                },
+                "createdAt": "2024-01-01T00:00:00Z",
+                "updatedAt": "2024-01-01T00:00:00Z"
+            }
+        ],
+        "pagination": {
+            "page": 1,
+            "limit": 10,
+            "total": 1,
+            "pages": 1
+        }
+    }
+}
+```
+
+#### Get Task by ID
+
+```http
+GET /tasks/:taskId
+```
+
+**Path Parameters:**
+
+- `taskId`: Task ID
+
+**Query Parameters:**
+
+- `fields` (optional): Fields to include
+- `include` (optional): Relations to include
+
+**Response:**
+
+```json
+{
+    "data": {
+        "id": 1,
+        "title": "Website Development",
+        "description": "Develop club website",
+        "volunteeredSeconds": 7200,
+        "category": "club_programs_projects",
+        "status": "pending",
+        "attachment": "https://example.com/attachment.pdf",
+        "reviewComment": null,
+        "clubMembership": {
+            "id": 1,
+            "user": {
+                "id": 1,
+                "displayName": "Jane Smith"
+            }
+        },
+        "createdByUser": {
+            "id": 1,
+            "displayName": "John Doe"
+        },
+        "updatedByUser": {
+            "id": 1,
+            "displayName": "John Doe"
+        },
+        "createdAt": "2024-01-01T00:00:00Z",
+        "updatedAt": "2024-01-01T00:00:00Z"
+    }
+}
+```
+
+#### Create Task
+
+```http
+POST /tasks
+```
+
+**Request Body:**
+
+```json
+{
+    "clubMembershipId": 1,
+    "title": "Website Development",
+    "description": "Develop club website",
+    "volunteeredSeconds": 7200,
+    "category": "club_programs_projects",
+    "attachment": "https://example.com/attachment.pdf"
+}
+```
+
+**Validation Rules:**
+
+- `clubMembershipId`: Positive integer
+- `title`: String, min length 1, max length 100
+- `description`: String, min length 1, max length 500
+- `volunteeredSeconds`: Integer, min 0
+- `category`: Enum ["club_programs_projects", "uni_collab", "external_collab", "club_initiatives", "internal_activities", "community_contributions"]
+- `attachment`: URL string, max length 4096 (optional)
+
+**Response:**
+
+```json
+{
+    "data": {
+        "id": 1,
+        "title": "Website Development",
+        "description": "Develop club website",
+        "volunteeredSeconds": 7200,
+        "category": "club_programs_projects",
+        "status": "pending",
+        "attachment": "https://example.com/attachment.pdf",
+        "reviewComment": null,
+        "createdAt": "2024-01-01T00:00:00Z",
+        "updatedAt": "2024-01-01T00:00:00Z"
+    }
+}
+```
+
+#### Update Task
+
+```http
+PUT /tasks/:taskId
+```
+
+**Path Parameters:**
+
+- `taskId`: Task ID
+
+**Request Body:**
+
+```json
+{
+    "title": "Updated Website Development",
+    "description": "Updated description",
+    "volunteeredSeconds": 9000,
+    "category": "club_initiatives",
+    "attachment": "https://example.com/new-attachment.pdf",
+    "status": "accepted",
+    "reviewComment": "Great work! Approved."
+}
+```
+
+**Validation Rules:**
+
+- Same as create task, but all fields are optional
+- `status`: Enum ["accepted", "changes_requested", "denied", "pending"]
+- `reviewComment`: String, max length 500 (optional)
+
+**Response:**
+
+```json
+{
+    "data": {
+        "id": 1,
+        "title": "Updated Website Development",
+        "description": "Updated description",
+        "volunteeredSeconds": 9000,
+        "category": "club_initiatives",
+        "status": "accepted",
+        "attachment": "https://example.com/new-attachment.pdf",
+        "reviewComment": "Great work! Approved.",
+        "updatedAt": "2024-01-02T00:00:00Z"
+    }
+}
+```
+
+#### Delete Task
+
+```http
+DELETE /tasks/:taskId
+```
+
+**Path Parameters:**
+
+- `taskId`: Task ID
+
+**Response:**
+
+```json
+{
+    "data": {
+        "id": 1,
+        "isArchived": true,
+        "archivedAt": "2024-01-02T00:00:00Z"
+    }
+}
+```
+
+**Note:** This endpoint performs a soft delete by setting `isArchived` to true. Archived tasks are automatically deleted after 1 year by a system cleanup job.
 
 ## Profile
 
