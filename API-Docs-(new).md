@@ -174,7 +174,7 @@ GET /clubs/:clubId
 #### Create Club
 
 ```http
-POST /clubs/create
+POST /clubs
 ```
 
 **Request Body:**
@@ -411,14 +411,14 @@ POST /clubs/:clubId/memberships
         "userId": 1,
         "clubId": 1,
         "role": "member",
-        "status": "active",
-        "tag": "2024-1",
+        "status": "pending",
+        "tag": "مدير كبير",
         "joinedAt": "2024-01-01T00:00:00Z"
     }
 }
 ```
 
-**Note:** This endpoint requires club admin privileges.
+**Note:** This endpoint requires club admin privileges and creates a membership with "pending" status by default.
 
 #### Join Club
 
@@ -439,11 +439,13 @@ POST /clubs/:clubId/memberships/me
         "userId": 1,
         "clubId": 1,
         "role": "member",
-        "status": "active",
+        "status": "pending",
         "joinedAt": "2024-01-01T00:00:00Z"
     }
 }
 ```
+
+**Note:** This creates a membership application that must be reviewed by club administrators.
 
 #### Update Membership
 
@@ -469,7 +471,7 @@ PUT /clubs/:clubId/memberships/:membershipId
 **Validation Rules:**
 
 - `role`: Enum ["clubAdmin", "hr", "member"]
-- `status`: Enum ["active", "inactive"]
+- `status`: Enum ["active", "inactive", "pending", "denied"]
 - `tag`: String, max length 50 (optional)
 
 **Response:**
@@ -487,6 +489,8 @@ PUT /clubs/:clubId/memberships/:membershipId
     }
 }
 ```
+
+**Note:** Club administrators use this endpoint to accept or deny membership applications by updating the status.
 
 #### Leave Club
 
@@ -543,7 +547,7 @@ DELETE /clubs/:clubId/memberships/:membershipId
 #### Archive Inactive Memberships
 
 ```http
-POST /clubs/:clubId/archive-inactive-memberships
+PUT /clubs/:clubId/memberships/inactive
 ```
 
 **Path Parameters:**
@@ -590,7 +594,6 @@ GET /events
 - `fields` (optional): Fields to include
 - `include` (optional): Relations to include
 - `search` (optional): Search term
-- `status[eq]` (optional): Filter by status
 - `category[eq]` (optional): Filter by category
 - `clubId[eq]` (optional): Filter by club ID
 - `eventStart[gte]` (optional): Filter by start date
@@ -600,7 +603,6 @@ GET /events
 
 ```json
 {
-    "status": "success",
     "data": {
         "events": [
             {
@@ -614,9 +616,7 @@ GET /events
                 "eventStart": "2024-01-20T00:00:00Z",
                 "eventEnd": "2024-01-21T00:00:00Z",
                 "seatsAvailable": 50,
-                "seatsRemaining": 45,
                 "category": "workshop",
-                "status": "registration_open",
                 "clubId": 1
             }
         ],
@@ -649,7 +649,6 @@ GET /events/:eventId
 
 ```json
 {
-    "status": "success",
     "data": {
         "id": 1,
         "name": "Web Development Workshop",
@@ -661,17 +660,19 @@ GET /events/:eventId
         "eventStart": "2024-01-20T00:00:00Z",
         "eventEnd": "2024-01-21T00:00:00Z",
         "seatsAvailable": 50,
-        "seatsRemaining": 45,
         "category": "workshop",
-        "status": "registration_open",
         "club": {
             "id": 1,
             "name": "Programming Club"
         },
-        "registeredUsers": [
+        "registrations": [
             {
                 "id": 1,
-                "displayName": "Jane Smith"
+                "user": {
+                    "id": 1,
+                    "displayName": "Jane Smith"
+                },
+                "status": "accepted"
             }
         ]
     }
@@ -681,7 +682,7 @@ GET /events/:eventId
 ### Create Event
 
 ```http
-POST /clubs/:clubId/events/create
+POST /clubs/:clubId/events
 ```
 
 **Path Parameters:**
@@ -722,7 +723,6 @@ POST /clubs/:clubId/events/create
 
 ```json
 {
-    "status": "success",
     "data": {
         "id": 1,
         "name": "Web Development Workshop",
@@ -734,9 +734,7 @@ POST /clubs/:clubId/events/create
         "eventStart": "2024-01-20T00:00:00Z",
         "eventEnd": "2024-01-21T00:00:00Z",
         "seatsAvailable": 50,
-        "seatsRemaining": 50,
         "category": "workshop",
-        "status": "upcoming",
         "clubId": 1,
         "createdAt": "2024-01-01T00:00:00Z",
         "updatedAt": "2024-01-01T00:00:00Z"
@@ -774,7 +772,6 @@ PUT /events/:eventId
 
 ```json
 {
-    "status": "success",
     "data": {
         "id": 1,
         "name": "Updated Workshop Name",
@@ -782,16 +779,15 @@ PUT /events/:eventId
         "poster": "https://example.com/new-poster.png",
         "location": "Room 102",
         "seatsAvailable": 60,
-        "seatsRemaining": 55,
         "updatedAt": "2024-01-02T00:00:00Z"
     }
 }
 ```
 
-### Register for Event
+### Apply for Event
 
 ```http
-POST /events/:eventId/register
+POST /events/:eventId/registrations
 ```
 
 **Path Parameters:**
@@ -802,17 +798,140 @@ POST /events/:eventId/register
 
 ```json
 {
-    "status": "success",
     "data": {
         "id": 1,
         "userId": 1,
         "eventId": 1,
-        "registrationDate": "2024-01-01T00:00:00Z"
+        "status": "pending",
+        "createdAt": "2024-01-01T00:00:00Z"
     }
 }
 ```
 
-### Unregister from Event
+### Get User Event Registrations
+
+```http
+GET /events/registrations/me
+```
+
+**Query Parameters:**
+
+- `page` (optional): Page number (default: 1)
+- `limit` (optional): Items per page (default: 10, max: 50)
+- `status[eq]` (optional): Filter by status
+- `include` (optional): Relations to include
+
+**Response:**
+
+```json
+{
+    "data": {
+        "registrations": [
+            {
+                "id": 1,
+                "eventId": 1,
+                "status": "pending",
+                "createdAt": "2024-01-01T00:00:00Z",
+                "event": {
+                    "id": 1,
+                    "name": "Web Development Workshop",
+                    "eventStart": "2024-01-20T00:00:00Z"
+                }
+            }
+        ],
+        "pagination": {
+            "page": 1,
+            "limit": 10,
+            "total": 1,
+            "pages": 1
+        }
+    }
+}
+```
+
+### Get Event Registrations
+
+```http
+GET /events/:eventId/registrations
+```
+
+**Path Parameters:**
+
+- `eventId`: Event ID
+
+**Query Parameters:**
+
+- `page` (optional): Page number (default: 1)
+- `limit` (optional): Items per page (default: 10, max: 50)
+- `status[eq]` (optional): Filter by status
+- `include` (optional): Relations to include
+
+**Response:**
+
+```json
+{
+    "data": {
+        "registrations": [
+            {
+                "id": 1,
+                "userId": 1,
+                "status": "pending",
+                "createdAt": "2024-01-01T00:00:00Z",
+                "user": {
+                    "id": 1,
+                    "displayName": "Jane Smith",
+                    "profileImage": "https://example.com/profile.jpg"
+                }
+            }
+        ],
+        "pagination": {
+            "page": 1,
+            "limit": 10,
+            "total": 1,
+            "pages": 1
+        }
+    }
+}
+```
+
+### Update Registration Status
+
+```http
+PUT /events/:eventId/registrations/:registrationId
+```
+
+**Path Parameters:**
+
+- `eventId`: Event ID
+- `registrationId`: Registration ID
+
+**Request Body:**
+
+```json
+{
+    "status": "accepted"
+}
+```
+
+**Validation Rules:**
+
+- `status`: Enum ["pending", "accepted", "rejected"]
+
+**Response:**
+
+```json
+{
+    "data": {
+        "id": 1,
+        "userId": 1,
+        "eventId": 1,
+        "status": "accepted",
+        "updatedAt": "2024-01-02T00:00:00Z"
+    }
+}
+```
+
+### Cancel Registration
 
 ```http
 DELETE /events/:eventId/registrations/me
@@ -826,9 +945,8 @@ DELETE /events/:eventId/registrations/me
 
 ```json
 {
-    "status": "success",
     "data": {
-        "message": "Successfully unregistered from event"
+        "message": "Successfully canceled event registration"
     }
 }
 ```
@@ -1064,7 +1182,7 @@ DELETE /tasks/:taskId
 ### Update Profile
 
 ```http
-POST /update-profile
+PUT /profile
 ```
 
 **Request Body:**
@@ -1097,7 +1215,6 @@ POST /update-profile
 
 ```json
 {
-    "status": "success",
     "data": {
         "id": 1,
         "displayName": "John Doe",
@@ -1123,7 +1240,6 @@ DELETE /profile
 
 ```json
 {
-    "status": "success",
     "data": {
         "message": "Account successfully deleted"
     }
