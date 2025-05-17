@@ -1,5 +1,7 @@
 # Routes Overview for auth.js
-
+> [!Warning]  
+> We're transitioning to **University Single Sign-On (SSO)**,  
+> GitHub and Google authentication are now deprecated and will soon be removed completely.
 
 Method | Endpoint | Description
 -- | -- | --
@@ -21,3 +23,73 @@ POST | (None in this file) | OAuth handles login via GET requests.
 - Existing users are redirected to profile.
 - Session Handling Uses and to persist user login sessions.
 - Graceful Logout ensures session destruction and user redirection to the homepage.
+
+
+
+## Authentication
+
+### OAuth2 Authentication
+
+#### Google Authentication
+
+```http
+GET /auth/google
+```
+
+Initiates Google OAuth2 authentication flow.
+
+**Response:**
+
+- Redirects to Google consent screen
+
+#### Google Callback
+
+```http
+GET /google/callback
+```
+
+Handles Google OAuth2 callback.
+
+**Response:**
+
+- Redirects to `/update-profile` for new users
+- Redirects to `/profile` for existing users
+
+#### GitHub Authentication
+
+```http
+GET /auth/github
+```
+
+Initiates GitHub OAuth2 authentication flow.
+
+**Response:**
+
+- Redirects to GitHub consent screen
+
+#### GitHub Callback
+
+```http
+GET /github/callback
+```
+
+Handles GitHub OAuth2 callback.
+
+**Response:**
+
+- Redirects to `/update-profile` for new users
+- Redirects to `/profile` for existing users
+
+### Session Management
+
+#### Logout
+
+```http
+GET /logout
+```
+
+Destroys the user's session.
+
+**Response:**
+
+- Redirects to home page
